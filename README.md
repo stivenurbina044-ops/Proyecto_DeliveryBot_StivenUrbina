@@ -95,3 +95,4 @@ Google Sheets API — base de datos.
 👤 Autor
 
 <Garcia, Stiven> — Proyecto académico de automatización con n8n.
+
