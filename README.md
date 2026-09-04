@@ -79,7 +79,8 @@ Prueba enviando /start a tu bot en Telegram.
 └── docs/
     └── (capturas, diagramas, evidencias de prueba)
 
-### Objetivo
+### Update: Examen [#1]
+
 El administrador necesita saber qué categorías (Bebidas, Comidas, Snacks) generan más ingresos en el día, sin tener que revisar pedido por pedido en la hoja `PEDIDOS`.
 
 ### Lógica implementada
@@ -128,6 +129,8 @@ Se agregó el comando de texto oculto `/reportecategorias` (no aparece en ningú
 2. Como usuario no-admin, escribe `/reportecategorias` → debe llegar el mensaje de "no tienes permiso".
 3. Espera al cron de las 10:00 p.m. El admin fijo debe recibir el mismo formato de reporte automáticamente.
 
+
+![alt text](image-1.png)
 
 📈 Resultados esperados
 Cero pérdida de pedidos gracias al registro automático en la nube.
