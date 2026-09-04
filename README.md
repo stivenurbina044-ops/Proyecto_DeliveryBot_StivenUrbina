@@ -78,6 +78,57 @@ Prueba enviando /start a tu bot en Telegram.
 ├── DeliveryBot_con_Gestor_de_Estados.json   # Workflow completo de n8n
 └── docs/
     └── (capturas, diagramas, evidencias de prueba)
+
+### Objetivo
+El administrador necesita saber qué categorías (Bebidas, Comidas, Snacks) generan más ingresos en el día, sin tener que revisar pedido por pedido en la hoja `PEDIDOS`.
+
+### Lógica implementada
+
+**1. Reporte automático (ya existía, se corrigió y quedó activo)**
+- `Cron: Reporte Diario (10pm)1` (Schedule Trigger, cron `0 22 * * *`) dispara todos los días a las 10:00 p.m.
+- `Obtener Pedidos del Día1` lee la hoja `PEDIDOS` completa.
+- `Calcular Métricas del Día1` (nodo Code) filtra los pedidos de la fecha actual, recorre el array `detalles_pedido` de cada uno y **suma los montos agrupados por categoría** (`Bebidas`, `Comidas`, `Snacks`), además del total del día.
+- `Enviar Reporte a Administrador1` envía el mensaje ya formateado al chat fijo del administrador.
+
+**2. Reporte bajo demanda (nuevo, oculto en el bot)**
+Se agregó el comando de texto oculto `/reportecategorias` (no aparece en ningún botón del menú, solo funciona si el admin lo escribe directamente):
+
+- `Switch1` gana una nueva regla: si `text` empieza con `/reportecategorias`, enruta hacia el flujo de reporte.
+- `Verificar Admin (Reporte)1` (Code) compara el `telegram_id` de quien escribió contra el `ADMIN_TELEGRAM_ID` fijo — mismo patrón ya usado en la gestión de stock.
+- `Es Admin? (Reporte)1` (IF): si no es el admin, responde `🚫 No tienes permiso para ver el reporte de ventas.` vía `Notificar No Autorizado (Reporte)1` y corta el flujo.
+- Si es admin: `Obtener Pedidos del Día (OnDemand)1` → `Calcular Métricas del Día (OnDemand)1` (misma lógica de agregación por categoría, reutilizada) → `Enviar Reporte Bajo Demanda1`, que responde **en el mismo chat de quien pidió el reporte** (no al chat fijo), usando el `chat_id` capturado en `Normalizar Entrada1`.
+
+### Bugs corregidos en el flujo existente
+1. **Categoría no viajaba con el pedido**: `Validador de Stock1` armaba `detalle_pedido` sin el campo `categoria`, así que al momento de generar el reporte todos los montos caían en "Otros". Se agregó `categoria: producto.categoria` (tomado de la hoja `MENU`) a cada línea del detalle.
+2. **Normalización de mayúsculas**: la columna `categoria` en `MENU` se guarda en mayúsculas (`BEBIDAS`, `COMIDAS`, `SNACKS`), pero el acumulador usaba claves capitalizadas (`Bebidas`, etc.). Se agregó un mapa de normalización en `Calcular Métricas del Día1` para que ambos formatos coincidan.
+3. **Mensaje de Telegram no coincidía con el formato pedido**: el nodo `Enviar Reporte a Administrador1` tenía un texto propio (con emojis distintos y "Sancks" mal escrito) en vez de usar `mensaje_telegram`, que ya lo generaba el nodo Code con el formato exacto del enunciado. Se corrigió para que use `{{ $json.mensaje_telegram }}` con `parse_mode: Markdown`.
+
+### Formato del mensaje final (idéntico en ambos flujos)
+```
+📊 Resumen de Ventas por Categoría
+----------------------------
+🥤 Bebidas: $[Monto]
+🍔 Comidas: $[Monto]
+🍫 Snacks: $[Monto]
+💰 TOTAL DÍA: $[Suma_Total]
+```
+
+### Nodos nuevos agregados
+| Nodo | Tipo | Función |
+|---|---|---|
+| `Verificar Admin (Reporte)1` | Code | Valida `telegram_id` contra el admin fijo |
+| `Es Admin? (Reporte)1` | IF | Bifurca autorizado / no autorizado |
+| `Notificar No Autorizado (Reporte)1` | Telegram | Mensaje de rechazo |
+| `Obtener Pedidos del Día (OnDemand)1` | Google Sheets | Lee `PEDIDOS` bajo demanda |
+| `Calcular Métricas del Día (OnDemand)1` | Code | Agrupa por categoría (misma lógica que el reporte automático) |
+| `Enviar Reporte Bajo Demanda1` | Telegram | Responde al chat de quien solicitó el reporte |
+
+### Cómo probarlo
+1. Como admin, escribe `/reportecategorias` en el chat del bot → debe llegar el resumen formateado.
+2. Como usuario no-admin, escribe `/reportecategorias` → debe llegar el mensaje de "no tienes permiso".
+3. Espera al cron de las 10:00 p.m. El admin fijo debe recibir el mismo formato de reporte automáticamente.
+
+
 📈 Resultados esperados
 Cero pérdida de pedidos gracias al registro automático en la nube.
 Reducción de tiempos de espera al permitir pedidos anticipados.
