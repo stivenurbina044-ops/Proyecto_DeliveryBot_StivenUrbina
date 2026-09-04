@@ -7,15 +7,16 @@
           "message",
           "callback_query"
         ],
-        "additionalFields": {
-
-        }
+        "additionalFields": {}
       },
-      "id": "ee0dc4c5-e074-4a01-bad2-fe4d6382238e",
+      "id": "50dd5ad1-c6a6-4990-a3e0-2280e2a735c4",
       "name": "Telegram Trigger1",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.1,
-      "position": [-1792, 1888],
+      "position": [
+        -1392,
+        1344
+      ],
       "webhookId": "deliverybot-webhook",
       "credentials": {
         "telegramApi": {
@@ -60,15 +61,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "e23e8152-e365-46c3-9a75-7c4215d8f939",
+      "id": "0bff6f62-3511-4270-9d41-f41c093fc95f",
       "name": "Normalizar Entrada1",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [-1424, 1920],
+      "position": [
+        -1024,
+        1376
+      ],
       "notes": "Unifica el evento venga de mensaje de texto o de botón (callback_query)"
     },
     {
@@ -93,15 +95,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "f4afba2e-30db-48db-8809-a12645c7911e",
+      "id": "192817d1-6104-49a0-9532-132bb58247ef",
       "name": "Obtener Sesión Usuario1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-1120, 1936],
+      "position": [
+        -720,
+        1392
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -141,11 +144,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "cc21b1ec-e4e1-4fad-98c0-c29ac65308c2",
+      "id": "f96187bc-84e7-4273-b2af-ab60fcf9548c",
       "name": "Enviar Bienvenida1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [-560, 512],
+      "position": [
+        -160,
+        -32
+      ],
       "webhookId": "0757dcd3-997b-42c7-9a66-ef2a275fd636",
       "credentials": {
         "telegramApi": {
@@ -221,15 +227,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "335ec6a2-f581-4d4b-8834-6eaaa0db648c",
+      "id": "4c70b0c5-d7b0-4855-8ce7-e8dd518f2179",
       "name": "Guardar Sesión (start)1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-272, 480],
+      "position": [
+        128,
+        -64
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -241,11 +248,14 @@
       "parameters": {
         "jsCode": "const callbackData = $('Normalizar Entrada1').item.json.callback_data;\nconst categoria = callbackData.replace('menu_', '').toUpperCase();\nreturn [{ json: { categoria } }];"
       },
-      "id": "a9450df9-3b92-4879-8b10-ac0c7484a063",
+      "id": "7ce4ea09-5141-431d-9ad9-5b2167db2e41",
       "name": "Extraer Categoría1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-576, 784]
+      "position": [
+        -176,
+        240
+      ]
     },
     {
       "parameters": {
@@ -269,15 +279,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "efdb94c4-9009-4b48-9317-269eafd0ce2f",
+      "id": "15a9f22e-5407-4163-80be-f512e0fdba4e",
       "name": "Consultar Productos de Categoría1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-336, 688],
+      "position": [
+        64,
+        144
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -287,13 +298,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const productos = $input.all().map(item =\u003E item.json);\n\nlet texto;\nif (productos.length === 0) {\n  texto = 'No hay productos disponibles en esta categoría por ahora. \\ud83d\\ude15';\n} else {\n  const lineas = productos.map(p =\u003E `\\u2022 *${p.nombre}* \\u2014 $${p.precio}\\n  ${p.descripcion}`).join('\\n\\n');\n  texto = `Estos son los productos disponibles:\\n\\n${lineas}\\n\\nToca uno para agregarlo al carrito \\ud83d\\udc47`;\n}\n\nconst botones = productos.map(p =\u003E (\n  [ { text: `${p.nombre} - $${p.precio}`, callback_data: `prod_${p.id_producto}` } ]\n));\n\nbotones.push([ { text: '\\ud83d\\uded2 Ver Carrito', callback_data: 'ver_carrito' } ]);\n\nreturn [{ json: { texto, botones } }];"
+        "jsCode": "const productos = $input.all().map(item => item.json);\n\nlet texto;\nif (productos.length === 0) {\n  texto = 'No hay productos disponibles en esta categoría por ahora. \\ud83d\\ude15';\n} else {\n  const lineas = productos.map(p => `\\u2022 *${p.nombre}* \\u2014 $${p.precio}\\n  ${p.descripcion}`).join('\\n\\n');\n  texto = `Estos son los productos disponibles:\\n\\n${lineas}\\n\\nToca uno para agregarlo al carrito \\ud83d\\udc47`;\n}\n\nconst botones = productos.map(p => (\n  [ { text: `${p.nombre} - $${p.precio}`, callback_data: `prod_${p.id_producto}` } ]\n));\n\nbotones.push([ { text: '\\ud83d\\uded2 Ver Carrito', callback_data: 'ver_carrito' } ]);\n\nreturn [{ json: { texto, botones } }];"
       },
-      "id": "2b398241-0935-4c7a-9b44-6a9cdb920ea6",
+      "id": "390f2084-d1fc-4ada-8bce-374f74aa9898",
       "name": "Construir Botones de Producto1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-128, 736]
+      "position": [
+        272,
+        192
+      ]
     },
     {
       "parameters": {
@@ -302,15 +316,16 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { chat_id: $('Normalizar Entrada1').item.json.chat_id, text: $json.texto, parse_mode: 'Markdown', reply_markup: { inline_keyboard: $json.botones } } }}",
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "5d9d4130-d287-47cb-aef3-ea731d30ce7e",
+      "id": "d0cf2bd0-1955-4ca9-bcf8-cfb1be1a1a4b",
       "name": "Enviar Lista de Productos1",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [112, 800],
+      "position": [
+        512,
+        256
+      ],
       "notes": "Token ya NO va en la URL: se usa el credential de Telegram (predefinedCredentialType). Antes estaba hardcodeado, lo cual era un riesgo de seguridad."
     },
     {
@@ -380,15 +395,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "8a9667c2-219c-4c0e-a870-dfe02b39c3df",
+      "id": "08bfff1a-9343-4a68-8f25-63c615fe3448",
       "name": "Guardar Carrito en Sesión1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [736, 2496],
+      "position": [
+        1136,
+        1952
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -423,15 +439,16 @@
             }
           ]
         },
-        "additionalFields": {
-
-        }
+        "additionalFields": {}
       },
-      "id": "1347df0f-b50d-4c05-8e86-0648c7ea8b9c",
+      "id": "07f97742-84d4-40e0-a028-2bba9616f4e7",
       "name": "Confirmar Producto Agregado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1024, 2512],
+      "position": [
+        1424,
+        1968
+      ],
       "webhookId": "8d6871f7-7097-445a-babd-29f434a84d60",
       "credentials": {
         "telegramApi": {
@@ -454,15 +471,16 @@
           "cachedResultName": "MENU",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=64556751"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "561e1f7e-757b-4345-8121-1164c144d316",
+      "id": "0bafcb3c-f204-4046-9102-ec31bf68969a",
       "name": "Obtener Menú Completo1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-592, 1248],
+      "position": [
+        -192,
+        704
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -472,13 +490,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const parsePrecio = (v) =\u003E {\n  const n = parseFloat(String(v).replace(',', '.'));\n  return isNaN(n) ? 0 : n;\n};\n\nconst menu = $input.all().map(item =\u003E item.json);\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst chatId = $('Telegram Trigger1').first().json.callback_query.message.chat.id\n\nlet carrito = [];\ntry {\n  carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : [];\n} catch (e) {\n  carrito = [];\n}\n\nif (carrito.length === 0) {\n  return [{ \n    json: { \n      es_vacio: true,\n      texto: \"🛒 Tu carrito está vacío. Usa el menú para agregar productos.\",\n      chat_id: chatId\n    } \n  }];\n}\n\nlet total = 0;\nconst lineas = carrito.map(item =\u003E {\n  const producto = menu.find(p =\u003E String(p.id_producto) === String(item.id_producto));\n  if (!producto) return null;\n  const precio = parsePrecio(producto.precio);\n  const subtotal = precio * item.cantidad;\n  total += subtotal;\n  return `${item.cantidad}x ${producto.nombre} — $${subtotal.toFixed(2)}`;\n}).filter(Boolean);\n\nconst texto = `*🛒 Tu carrito:*\\n\\n${lineas.join('\\n')}\\n\\n💰 *Total: $${total.toFixed(2)}*\\n\\nToca \"Confirmar Pedido\" para continuar.`;\n\nreturn [{ \n  json: { \n    es_vacio: false,\n    texto, \n    total,\n    chat_id: chatId \n  } \n}];"
+        "jsCode": "const parsePrecio = (v) => {\n  const n = parseFloat(String(v).replace(',', '.'));\n  return isNaN(n) ? 0 : n;\n};\n\nconst menu = $input.all().map(item => item.json);\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst chatId = $('Telegram Trigger1').first().json.callback_query.message.chat.id\n\nlet carrito = [];\ntry {\n  carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : [];\n} catch (e) {\n  carrito = [];\n}\n\nif (carrito.length === 0) {\n  return [{ \n    json: { \n      es_vacio: true,\n      texto: \"🛒 Tu carrito está vacío. Usa el menú para agregar productos.\",\n      chat_id: chatId\n    } \n  }];\n}\n\nlet total = 0;\nconst lineas = carrito.map(item => {\n  const producto = menu.find(p => String(p.id_producto) === String(item.id_producto));\n  if (!producto) return null;\n  const precio = parsePrecio(producto.precio);\n  const subtotal = precio * item.cantidad;\n  total += subtotal;\n  return `${item.cantidad}x ${producto.nombre} — $${subtotal.toFixed(2)}`;\n}).filter(Boolean);\n\nconst texto = `*🛒 Tu carrito:*\\n\\n${lineas.join('\\n')}\\n\\n💰 *Total: $${total.toFixed(2)}*\\n\\nToca \"Confirmar Pedido\" para continuar.`;\n\nreturn [{ \n  json: { \n    es_vacio: false,\n    texto, \n    total,\n    chat_id: chatId \n  } \n}];"
       },
-      "id": "193d715c-0edc-4201-86d8-6dc766e712e9",
+      "id": "67c1c87b-34f5-43d8-b101-db62f649876c",
       "name": "Calcular Total del Carrito1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-368, 1200]
+      "position": [
+        32,
+        656
+      ]
     },
     {
       "parameters": {
@@ -505,11 +526,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "875c339e-5ad3-4234-b724-841cee316fb9",
+      "id": "0784df7f-09fd-4a2d-b442-1ba539dd083f",
       "name": "Enviar Resumen de Carrito1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [144, 1360],
+      "position": [
+        544,
+        816
+      ],
       "webhookId": "bff5f731-9fc7-4577-b5ac-02cffaa539b8",
       "credentials": {
         "telegramApi": {
@@ -532,15 +556,16 @@
           "cachedResultName": "MENU",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=64556751"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "d1abb8c5-e0c2-4705-b89e-11448dcfd9b9",
+      "id": "cedcd592-8650-4d4f-8887-0bfc98638d34",
       "name": "Obtener Menú (Validar Stock)1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-592, 1520],
+      "position": [
+        -192,
+        976
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -550,13 +575,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const parsePrecio = (v) =\u003E {\n  const n = parseFloat(String(v).replace(',', '.'));\n  return isNaN(n) ? 0 : n;\n};\n\nconst menu = $input.all().map(item =\u003E item.json);\nconst sesion = $('Obtener Sesión Usuario1').item.json;\n\nlet carrito = [];\ntry {\n  carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : [];\n} catch (e) {\n  carrito = [];\n}\n\nif (carrito.length === 0) {\n  return [{\n    json: {\n      stock_ok: false,\n      carrito_vacio: true,\n      productos_sin_stock: '',\n      id_pedido: '',\n      detalle_pedido: '[]',\n      total: 0,\n      fecha: '',\n      hora: '',\n      telegram_id: $('Normalizar Entrada1').item.json.telegram_id\n    }\n  }];\n}\n\nconst sinStock = [];\nlet total = 0;\nconst detalle = [];\n\nfor (const item of carrito) {\n  const producto = menu.find(p =\u003E String(p.id_producto) === String(item.id_producto));\n  if (!producto || Number(producto.stock) \u003C item.cantidad) {\n    sinStock.push(producto ? producto.nombre : item.id_producto);\n    continue;\n  }\n  const precio = parsePrecio(producto.precio);\n  total += precio * item.cantidad;\n  detalle.push({ id_producto: item.id_producto, nombre: producto.nombre, cantidad: item.cantidad, precio, categoria: producto.categoria });\n}\n\nconst ahora = new Date();\nconst fecha = ahora.toISOString().split('T')[0];\nconst hora = ahora.toTimeString().split(' ')[0];\nconst idPedido = 'PED-' + ahora.getTime();\n\nreturn [{\n  json: {\n    stock_ok: sinStock.length === 0,\n    carrito_vacio: false,\n    productos_sin_stock: sinStock.join(', '),\n    id_pedido: idPedido,\n    detalle_pedido: JSON.stringify(detalle),\n    total,\n    fecha,\n    hora,\n    telegram_id: $('Normalizar Entrada1').item.json.telegram_id\n  }\n}];"
+        "jsCode": "const parsePrecio = (v) => {\n  const n = parseFloat(String(v).replace(',', '.'));\n  return isNaN(n) ? 0 : n;\n};\n\nconst menu = $input.all().map(item => item.json);\nconst sesion = $('Obtener Sesión Usuario1').item.json;\n\nlet carrito = [];\ntry {\n  carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : [];\n} catch (e) {\n  carrito = [];\n}\n\nif (carrito.length === 0) {\n  return [{\n    json: {\n      stock_ok: false,\n      carrito_vacio: true,\n      productos_sin_stock: '',\n      id_pedido: '',\n      detalle_pedido: '[]',\n      total: 0,\n      fecha: '',\n      hora: '',\n      telegram_id: $('Normalizar Entrada1').item.json.telegram_id\n    }\n  }];\n}\n\nconst sinStock = [];\nlet total = 0;\nconst detalle = [];\n\nfor (const item of carrito) {\n  const producto = menu.find(p => String(p.id_producto) === String(item.id_producto));\n  if (!producto || Number(producto.stock) < item.cantidad) {\n    sinStock.push(producto ? producto.nombre : item.id_producto);\n    continue;\n  }\n  const precio = parsePrecio(producto.precio);\n  total += precio * item.cantidad;\n  detalle.push({ id_producto: item.id_producto, nombre: producto.nombre, cantidad: item.cantidad, precio, categoria: producto.categoria });\n}\n\nconst ahora = new Date();\nconst fecha = ahora.toISOString().split('T')[0];\nconst hora = ahora.toTimeString().split(' ')[0];\nconst idPedido = 'PED-' + ahora.getTime();\n\nreturn [{\n  json: {\n    stock_ok: sinStock.length === 0,\n    carrito_vacio: false,\n    productos_sin_stock: sinStock.join(', '),\n    id_pedido: idPedido,\n    detalle_pedido: JSON.stringify(detalle),\n    total,\n    fecha,\n    hora,\n    telegram_id: $('Normalizar Entrada1').item.json.telegram_id\n  }\n}];"
       },
-      "id": "59a50582-7801-490a-901d-6f8ee01bfd2e",
+      "id": "42211dd4-5359-4d9a-8dec-06b1e197a08b",
       "name": "Validador de Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-352, 1504]
+      "position": [
+        48,
+        960
+      ]
     },
     {
       "parameters": {
@@ -581,15 +609,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "e6a5045b-feca-4512-a07e-509c979aa866",
+      "id": "29b498ab-c459-426c-aa99-8b4b31610613",
       "name": "Hay Stock Suficiente?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [-96, 1552]
+      "position": [
+        304,
+        1008
+      ]
     },
     {
       "parameters": {
@@ -686,15 +715,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "02b690ea-b6d9-4ef7-9704-650eef617118",
+      "id": "534b3cce-166e-4849-9f32-e6fb4ec9f291",
       "name": "Registrar Pedido en Sheets1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [336, 1488],
+      "position": [
+        736,
+        944
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -704,13 +734,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const menu = $('Obtener Menú (Validar Stock)1').all().map(item =\u003E item.json);\nconst detalle = JSON.parse($('Validador de Stock1').item.json.detalle_pedido);\n\nreturn detalle.map(item =\u003E {\n  const producto = menu.find(p =\u003E String(p.id_producto) === String(item.id_producto));\n  const nuevoStock = Number(producto.stock) - item.cantidad;\n  return { json: { id_producto: item.id_producto, stock: nuevoStock } };\n});"
+        "jsCode": "const menu = $('Obtener Menú (Validar Stock)1').all().map(item => item.json);\nconst detalle = JSON.parse($('Validador de Stock1').item.json.detalle_pedido);\n\nreturn detalle.map(item => {\n  const producto = menu.find(p => String(p.id_producto) === String(item.id_producto));\n  const nuevoStock = Number(producto.stock) - item.cantidad;\n  return { json: { id_producto: item.id_producto, stock: nuevoStock } };\n});"
       },
-      "id": "5802798f-7648-45f8-a26f-c8a52f417340",
+      "id": "64903652-dffc-4ed3-8d1f-ff0f9857fc15",
       "name": "Preparar Descuento de Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [336, 1712]
+      "position": [
+        736,
+        1168
+      ]
     },
     {
       "parameters": {
@@ -811,15 +844,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "7492c132-e192-4b62-8534-6850d9a0ae17",
+      "id": "e94f6439-dd85-4778-aab3-62734a74c3cc",
       "name": "Descontar Stock en MENU1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [560, 1728],
+      "position": [
+        960,
+        1184
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -845,7 +879,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "telegram_id": "={{ $json.telegram_id }}",
+            "telegram_id": "={{ $('Normalizar Entrada1').item.json.telegram_id }}",
             "carrito_temporal": "[]",
             "pantalla_actual": "menu_principal",
             "ultimo_cambio": "={{ $now.toISO() }}"
@@ -894,15 +928,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "42372476-aebf-4fa3-b68d-e61dd382cdd4",
+      "id": "357271fe-f47f-4f4d-abb5-25a207a7f458",
       "name": "Vaciar Carrito en Sesión1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [576, 1504],
+      "position": [
+        976,
+        960
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -935,11 +970,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "fa46d1ca-b2aa-4867-a796-b6138bd2445e",
+      "id": "ca5bd017-5e6c-4aec-852d-d149105f28b9",
       "name": "Notificar Cliente: Pedido Confirmado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [784, 1504],
+      "position": [
+        1184,
+        960
+      ],
       "webhookId": "981f1f78-60e5-411d-a4ba-8199bacd347d",
       "credentials": {
         "telegramApi": {
@@ -951,7 +989,7 @@
     {
       "parameters": {
         "chatId": "6351946139",
-        "text": "=🔔 *NUEVO PEDIDO*\n\n📦 Orden: `{{ $('Validador de Stock1').item.json.id_pedido }}`\n👤 Cliente: {{ $('Normalizar Entrada1').item.json.first_name }}\n\n{{ JSON.parse($('Validador de Stock1').item.json.detalle_pedido).map(p =\u003E `${p.cantidad}x ${p.nombre}`).join('\\n') }}\n\n💰 Total: ${{ $('Validador de Stock1').item.json.total.toFixed(2) }}\n🕐 Hora: {{ $('Validador de Stock1').item.json.hora }}",
+        "text": "=🔔 *NUEVO PEDIDO*\n\n📦 Orden: `{{ $('Validador de Stock1').item.json.id_pedido }}`\n👤 Cliente: {{ $('Normalizar Entrada1').item.json.first_name }}\n\n{{ JSON.parse($('Validador de Stock1').item.json.detalle_pedido).map(p => `${p.cantidad}x ${p.nombre}`).join('\\n') }}\n\n💰 Total: ${{ $('Validador de Stock1').item.json.total.toFixed(2) }}\n🕐 Hora: {{ $('Validador de Stock1').item.json.hora }}",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
           "rows": [
@@ -991,11 +1029,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "6a955864-4e2d-4a6b-b6b7-079d6a1a4422",
+      "id": "2c741e9d-97ce-40d7-94a6-cf5a392b4a6b",
       "name": "Notificar Cocina: Nuevo Pedido1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1040, 1648],
+      "position": [
+        1440,
+        1104
+      ],
       "webhookId": "54befe5f-73be-4e01-9185-73fbc8ec34e5",
       "credentials": {
         "telegramApi": {
@@ -1013,11 +1054,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "ca937552-4306-4968-96e4-bd3cbc60a101",
+      "id": "5478d1cd-ff4c-4c6c-b61a-742ded2b4f8e",
       "name": "Notificar Sin Stock1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [400, 1904],
+      "position": [
+        800,
+        1360
+      ],
       "webhookId": "ccda2719-21c8-4e6b-955b-1a3b01e1a356",
       "credentials": {
         "telegramApi": {
@@ -1037,11 +1081,14 @@
           ]
         }
       },
-      "id": "b036a79d-def8-458c-914c-aeb2f57240e2",
+      "id": "e624a714-750a-4aa7-a24c-315333aa45f2",
       "name": "Cron: Reporte Diario (10pm)1",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [-1920, 1616]
+      "position": [
+        -1440,
+        1088
+      ]
     },
     {
       "parameters": {
@@ -1057,15 +1104,16 @@
           "cachedResultName": "PEDIDOS",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=332474227"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "794eb296-51eb-4a51-9d44-11d4b8694512",
+      "id": "41691b28-d768-4e1d-b9bc-1d06ed80fcb3",
       "name": "Obtener Pedidos del Día1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-1712, 1632],
+      "position": [
+        -1168,
+        1088
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -1075,13 +1123,16 @@
     },
     {
       "parameters": {
-        "jsCode": "const pedidos = $input.all().map(item =\u003E item.json);\nconst hoy = new Date().toISOString().split('T')[0];\n\n// 1. Filtrar los pedidos de la hoja PEDIDOS pertenecientes al día actual\nconst pedidosHoy = pedidos.filter(p =\u003E p.fecha === hoy);\n\n// Mapa de normalización: la columna 'categoria' en MENU puede venir en\n// mayúsculas (BEBIDAS/COMIDAS/SNACKS); esto la homologa al formato de salida.\nconst NORMALIZAR = {\n  BEBIDAS: 'Bebidas',\n  COMIDAS: 'Comidas',\n  SNACKS: 'Snacks'\n};\n\n// Acumuladores de montos por categoría\nconst ventasPorCategoria = {\n  Bebidas: 0,\n  Comidas: 0,\n  Snacks: 0\n};\n\nlet totalDia = 0;\n\n// 2. Procesar y agrupar por categoría\nfor (const pedido of pedidosHoy) {\n  let detalles = [];\n  try {\n    detalles = typeof pedido.detalles_pedido === 'string'\n      ? JSON.parse(pedido.detalles_pedido)\n      : pedido.detalles_pedido;\n  } catch (e) {\n    detalles = [];\n  }\n\n  if (Array.isArray(detalles)) {\n    for (const item of detalles) {\n      // Identificar categoría (viene en item.categoria desde MENU) y normalizarla\n      const catRaw = String(item.categoria || 'Otros').trim().toUpperCase();\n      const categoria = NORMALIZAR[catRaw] || 'Otros';\n\n      // Calcular el subtotal de este item (precio * cantidad) o tomar el subtotal si ya existe\n      const montoItem = Number(item.subtotal || (item.precio * item.cantidad) || 0);\n\n      // Agrupar si pertenece a las categorías principales\n      if (ventasPorCategoria.hasOwnProperty(categoria)) {\n        ventasPorCategoria[categoria] += montoItem;\n      } else {\n        ventasPorCategoria[categoria] = (ventasPorCategoria[categoria] || 0) + montoItem;\n      }\n\n      totalDia += montoItem;\n    }\n  }\n}\n\n// Funciones auxiliares para dar formato moneda\nconst fmt = (val) =\u003E val.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });\n\nconst bebidas = fmt(ventasPorCategoria['Bebidas'] || 0);\nconst comidas = fmt(ventasPorCategoria['Comidas'] || 0);\nconst snacks = fmt(ventasPorCategoria['Snacks'] || 0);\nconst totalFormatted = fmt(totalDia);\n\n// 3. Generar el mensaje formateado para Telegram (formato exigido por el examen)\nconst mensajeTelegram = `📊 Resumen de Ventas por Categoría\n----------------------------\n🥤 Bebidas: $${bebidas}\n🍔 Comidas: $${comidas}\n🍫 Snacks: $${snacks}\n💰 TOTAL DÍA: $${totalFormatted}`;\n\nreturn [{\n  json: {\n    fecha: hoy,\n    monto_bebidas: ventasPorCategoria['Bebidas'] || 0,\n    monto_comidas: ventasPorCategoria['Comidas'] || 0,\n    monto_snacks: ventasPorCategoria['Snacks'] || 0,\n    total_dia: totalDia,\n    mensaje_telegram: mensajeTelegram\n  }\n}];"
+        "jsCode": "const pedidos = $input.all().map(item => item.json);\nconst hoy = new Date().toISOString().split('T')[0];\n\n// 1. Filtrar los pedidos de la hoja PEDIDOS pertenecientes al día actual\nconst pedidosHoy = pedidos.filter(p => p.fecha === hoy);\n\n// Mapa de normalización: la columna 'categoria' en MENU puede venir en\n// mayúsculas (BEBIDAS/COMIDAS/SNACKS); esto la homologa al formato de salida.\nconst NORMALIZAR = {\n  BEBIDAS: 'Bebidas',\n  COMIDAS: 'Comidas',\n  SNACKS: 'Snacks'\n};\n\n// Acumuladores de montos por categoría\nconst ventasPorCategoria = {\n  Bebidas: 0,\n  Comidas: 0,\n  Snacks: 0\n};\n\nlet totalDia = 0;\n\n// 2. Procesar y agrupar por categoría\nfor (const pedido of pedidosHoy) {\n  let detalles = [];\n  try {\n    detalles = typeof pedido.detalles_pedido === 'string'\n      ? JSON.parse(pedido.detalles_pedido)\n      : pedido.detalles_pedido;\n  } catch (e) {\n    detalles = [];\n  }\n\n  if (Array.isArray(detalles)) {\n    for (const item of detalles) {\n      // Identificar categoría (viene en item.categoria desde MENU) y normalizarla\n      const catRaw = String(item.categoria || 'Otros').trim().toUpperCase();\n      const categoria = NORMALIZAR[catRaw] || 'Otros';\n\n      // Calcular el subtotal de este item (precio * cantidad) o tomar el subtotal si ya existe\n      const montoItem = Number(item.subtotal || (item.precio * item.cantidad) || 0);\n\n      // Agrupar si pertenece a las categorías principales\n      if (ventasPorCategoria.hasOwnProperty(categoria)) {\n        ventasPorCategoria[categoria] += montoItem;\n      } else {\n        ventasPorCategoria[categoria] = (ventasPorCategoria[categoria] || 0) + montoItem;\n      }\n\n      totalDia += montoItem;\n    }\n  }\n}\n\n// Funciones auxiliares para dar formato moneda\nconst fmt = (val) => val.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });\n\nconst bebidas = fmt(ventasPorCategoria['Bebidas'] || 0);\nconst comidas = fmt(ventasPorCategoria['Comidas'] || 0);\nconst snacks = fmt(ventasPorCategoria['Snacks'] || 0);\nconst totalFormatted = fmt(totalDia);\n\n// 3. Generar el mensaje formateado para Telegram (formato exigido por el examen)\nconst mensajeTelegram = `📊 Resumen de Ventas por Categoría\n----------------------------\n🥤 Bebidas: $${bebidas}\n🍔 Comidas: $${comidas}\n🍫 Snacks: $${snacks}\n💰 TOTAL DÍA: $${totalFormatted}`;\n\nreturn [{\n  json: {\n    fecha: hoy,\n    monto_bebidas: ventasPorCategoria['Bebidas'] || 0,\n    monto_comidas: ventasPorCategoria['Comidas'] || 0,\n    monto_snacks: ventasPorCategoria['Snacks'] || 0,\n    total_dia: totalDia,\n    mensaje_telegram: mensajeTelegram\n  }\n}];"
       },
-      "id": "90a793c5-4c8f-4631-a0c2-de218c059432",
+      "id": "669b7208-d9eb-4b2d-8267-90c5ccb32105",
       "name": "Calcular Métricas del Día1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-1504, 1648]
+      "position": [
+        -928,
+        1120
+      ]
     },
     {
       "parameters": {
@@ -1091,11 +1142,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "a70101aa-209f-4634-ab6e-f9e1a3889f8f",
+      "id": "09f43985-ca80-4960-9bb8-5420eab3ac89",
       "name": "Enviar Reporte a Administrador1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [-1072, 1680],
+      "position": [
+        -672,
+        1136
+      ],
       "webhookId": "cbdf1981-1cd2-4aba-9189-9f08a9bacb5b",
       "credentials": {
         "telegramApi": {
@@ -1137,15 +1191,16 @@
             }
           ]
         },
-        "additionalFields": {
-
-        }
+        "additionalFields": {}
       },
-      "id": "d3b24a50-b9fa-4dc8-9c35-4390c7b8215d",
+      "id": "48a90c68-fdb1-49f5-8d05-acb718d86a3f",
       "name": "Enviar Categorías1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [528, 880],
+      "position": [
+        928,
+        336
+      ],
       "webhookId": "834c89c5-777d-407f-ae8e-31513e5f3f02",
       "credentials": {
         "telegramApi": {
@@ -1176,15 +1231,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "7979d9c8-e760-4987-a8e7-e4df203ab832",
+      "id": "7118b339-efb8-476b-bec3-472c707d6d00",
       "name": "Obtener Historial de Pedidos1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-592, 1008],
+      "position": [
+        -192,
+        464
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -1194,13 +1250,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst pedidos = $input.all().map(item =\u003E item.json);\nconst chatId = $('Normalizar Entrada1').item.json.chat_id;\nconst ESTADOS_CANCELABLES = ['Recibido', 'Preparación'];\n\nif (pedidos.length === 0) {\n  return [{ json: { chat_id: chatId, texto: 'Aún no tienes pedidos registrados. 📭', botones: [] } }];\n}\n\nreturn pedidos.map(p =\u003E {\n  const texto = `🧾 Pedido #${p.id_pedido}\\n📅 ${p.fecha} ${p.hora}\\n💰 Total: $${p.total_pago}\\n📌 Estado: ${p.estado}`;\n  const botones = [];\n  if (ESTADOS_CANCELABLES.includes(p.estado)) {\n    botones.push([ { text: '❌ Cancelar este pedido', callback_data: `cancelar_${p.id_pedido}` } ]);\n  }\n  return { json: { chat_id: chatId, texto, botones } };\n});\n"
+        "jsCode": "\nconst pedidos = $input.all().map(item => item.json);\nconst chatId = $('Normalizar Entrada1').item.json.chat_id;\nconst ESTADOS_CANCELABLES = ['Recibido', 'Preparación'];\n\nif (pedidos.length === 0) {\n  return [{ json: { chat_id: chatId, texto: 'Aún no tienes pedidos registrados. 📭', botones: [] } }];\n}\n\nreturn pedidos.map(p => {\n  const texto = `🧾 Pedido #${p.id_pedido}\\n📅 ${p.fecha} ${p.hora}\\n💰 Total: $${p.total_pago}\\n📌 Estado: ${p.estado}`;\n  const botones = [];\n  if (ESTADOS_CANCELABLES.includes(p.estado)) {\n    botones.push([ { text: '❌ Cancelar este pedido', callback_data: `cancelar_${p.id_pedido}` } ]);\n  }\n  return { json: { chat_id: chatId, texto, botones } };\n});\n"
       },
-      "id": "786ec068-cd0c-4819-994e-a8a9660d2563",
+      "id": "1535010a-2083-46be-baeb-6aaa79e75365",
       "name": "Formatear Historial1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-352, 912]
+      "position": [
+        48,
+        368
+      ]
     },
     {
       "parameters": {
@@ -1209,15 +1268,16 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ Object.assign({ chat_id: $json.chat_id, text: $json.texto, parse_mode: 'Markdown' }, ($json.botones && $json.botones.length) ? { reply_markup: { inline_keyboard: $json.botones } } : {}) }}",
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "75be446b-ee4d-4d3e-8765-38983a213844",
+      "id": "f58232c9-d9df-46e8-8d8f-40065f4fbc2c",
       "name": "Enviar Historial1",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [-96, 1008]
+      "position": [
+        304,
+        464
+      ]
     },
     {
       "parameters": {
@@ -1605,8 +1665,11 @@
       },
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
-      "position": [-832, 1744],
-      "id": "f33dde60-6a8d-4f91-afba-2f5c9729193d",
+      "position": [
+        -432,
+        1200
+      ],
+      "id": "53a098d7-bcf6-4169-9e58-9dca37605a62",
       "name": "Switch1"
     },
     {
@@ -1617,11 +1680,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "1ef05544-917f-4937-86b2-59e347c4af48",
+      "id": "7f8fdd44-8d26-432e-a8fb-24f3c4446997",
       "name": "Notificar Carrito Vacio1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [144, 1152],
+      "position": [
+        544,
+        608
+      ],
       "webhookId": "ccda2719-21c8-4e6b-955b-1a3b01e1a356",
       "credentials": {
         "telegramApi": {
@@ -1653,25 +1719,29 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
-      "position": [-128, 1232],
-      "id": "43ebc358-9d7b-4fab-8e66-dc5eb3b440f7",
+      "position": [
+        272,
+        688
+      ],
+      "id": "7a3332f0-5837-4813-9734-98eadde29356",
       "name": "If"
     },
     {
       "parameters": {
-        "jsCode": "const cd = $('Normalizar Entrada1').item.json.callback_data; // formato: estado_\u003Cid_pedido\u003E_\u003Ccodigo\u003E\nconst partes = cd.split('_');\nconst codigo = partes[partes.length - 1];\nconst id_pedido = partes.slice(1, partes.length - 1).join('_');\n\nconst mapaEstados = { prep: 'Preparación', camino: 'En camino', entregado: 'Entregado' };\nconst mapaMensajes = {\n  prep: '👨‍🍳 Tu pedido *{id}* está en *Preparación*. ¡Ya casi está listo!',\n  camino: '🛵 Tu pedido *{id}* va *En camino*. ¡Prepárate para recibirlo!',\n  entregado: '✅ Tu pedido *{id}* fue *Entregado*. ¡Buen provecho! ☕'\n};\n\nconst nuevo_estado = mapaEstados[codigo] || 'Desconocido';\nconst mensaje_cliente = (mapaMensajes[codigo] || 'Estado actualizado.').replace('{id}', id_pedido);\n\nreturn [{ json: {\n  id_pedido,\n  nuevo_estado,\n  mensaje_cliente,\n  chat_id_cocina: $('Normalizar Entrada1').item.json.chat_id\n} }];"
+        "jsCode": "const cd = $('Normalizar Entrada1').item.json.callback_data; // formato: estado_<id_pedido>_<codigo>\nconst partes = cd.split('_');\nconst codigo = partes[partes.length - 1];\nconst id_pedido = partes.slice(1, partes.length - 1).join('_');\n\nconst mapaEstados = { prep: 'Preparación', camino: 'En camino', entregado: 'Entregado' };\nconst mapaMensajes = {\n  prep: '👨‍🍳 Tu pedido *{id}* está en *Preparación*. ¡Ya casi está listo!',\n  camino: '🛵 Tu pedido *{id}* va *En camino*. ¡Prepárate para recibirlo!',\n  entregado: '✅ Tu pedido *{id}* fue *Entregado*. ¡Buen provecho! ☕'\n};\n\nconst nuevo_estado = mapaEstados[codigo] || 'Desconocido';\nconst mensaje_cliente = (mapaMensajes[codigo] || 'Estado actualizado.').replace('{id}', id_pedido);\n\nreturn [{ json: {\n  id_pedido,\n  nuevo_estado,\n  mensaje_cliente,\n  chat_id_cocina: $('Normalizar Entrada1').item.json.chat_id\n} }];"
       },
-      "id": "69f0af7b-c6b9-405b-aa5d-8f41925a8c7f",
+      "id": "f012f45d-3abb-4cf7-9b9d-3f26b09ac840",
       "name": "Parsear Cambio de Estado1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-592, 1760]
+      "position": [
+        -192,
+        1216
+      ]
     },
     {
       "parameters": {
@@ -1765,15 +1835,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "a3237254-c442-4160-a18d-d3203e24147b",
+      "id": "b5b058f4-807d-4c3a-bd9e-7f442a4b842b",
       "name": "Actualizar Estado en PEDIDOS1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-368, 1792],
+      "position": [
+        32,
+        1248
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -1789,11 +1860,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "db274699-c0e6-4532-a24b-97b765292433",
+      "id": "214a12fe-4114-4970-bc03-a19af912bc1d",
       "name": "Notificar Cliente Cambio de Estado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [64, 1984],
+      "position": [
+        464,
+        1440
+      ],
       "webhookId": "1093005a-77ae-4a97-a191-0c9a201d7adc",
       "credentials": {
         "telegramApi": {
@@ -1810,11 +1884,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "58ad1f9c-2e6a-4f7d-80bf-94c56f085977",
+      "id": "01e630ae-cccc-4dd7-aec1-88157d94a72b",
       "name": "Confirmar Actualización a Cocina1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [336, 2160],
+      "position": [
+        736,
+        1616
+      ],
       "webhookId": "35307c7f-0697-4a01-893b-80c29d3d1df6",
       "credentials": {
         "telegramApi": {
@@ -1845,15 +1922,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "203e1440-bd28-4fd4-b615-889aa3fbb261",
+      "id": "066ab77c-26b2-4733-bfc9-fc87b81c95d6",
       "name": "Obtener Pedido Actualizado1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-128, 1808],
+      "position": [
+        272,
+        1264
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -1866,11 +1944,14 @@
       "parameters": {
         "jsCode": "\nconst callbackData = $('Normalizar Entrada1').item.json.callback_data;\nconst idProducto = callbackData.replace('prod_', '');\nreturn [{ json: { id_producto: idProducto } }];\n"
       },
-      "id": "85a81075-a561-4e4d-bbfe-a44bda9eafc5",
+      "id": "0c93d362-9199-45ac-a7d9-12e31dd4292e",
       "name": "Extraer Producto Seleccionado1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-608, 2032]
+      "position": [
+        -208,
+        1488
+      ]
     },
     {
       "parameters": {
@@ -1894,15 +1975,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "f0ab496d-4dfe-4719-b790-ec64e71bc0ee",
+      "id": "0489a989-ba9b-4a70-aa90-17dd4d2a35f8",
       "name": "Consultar Producto Seleccionado1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-384, 2048],
+      "position": [
+        16,
+        1504
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -1913,13 +1995,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p =\u003E String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\nif (disponible \u003C= 0) {\n  return [{\n    json: {\n      chat_id: $('Normalizar Entrada1').item.json.chat_id,\n      texto: `😕 Lo sentimos, no queda stock disponible de *${producto.nombre}* (ya tienes ${yaEnCarrito} en tu carrito).`,\n      botones: [[ { text: '📋 Volver al Menú', callback_data: 'mostrar_menu' } ]]\n    }\n  }];\n}\n\nconst maxBotones = Math.min(5, disponible);\nconst botones = [];\nlet filaActual = [];\nfor (let i = 1; i \u003C= maxBotones; i++) {\n  filaActual.push({ text: String(i), callback_data: `cant_${producto.id_producto}_${i}` });\n  if (filaActual.length === 5) { botones.push(filaActual); filaActual = []; }\n}\nif (filaActual.length) botones.push(filaActual);\nbotones.push([ { text: '✏️ Otra cantidad', callback_data: `cant_${producto.id_producto}_custom` } ]);\n\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    texto: `¿Cuántas unidades de *${producto.nombre}* deseas agregar?\\n\\n📦 Disponibles: ${disponible}`,\n    botones\n  }\n}];\n"
+        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p => String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\nif (disponible <= 0) {\n  return [{\n    json: {\n      chat_id: $('Normalizar Entrada1').item.json.chat_id,\n      texto: `😕 Lo sentimos, no queda stock disponible de *${producto.nombre}* (ya tienes ${yaEnCarrito} en tu carrito).`,\n      botones: [[ { text: '📋 Volver al Menú', callback_data: 'mostrar_menu' } ]]\n    }\n  }];\n}\n\nconst maxBotones = Math.min(5, disponible);\nconst botones = [];\nlet filaActual = [];\nfor (let i = 1; i <= maxBotones; i++) {\n  filaActual.push({ text: String(i), callback_data: `cant_${producto.id_producto}_${i}` });\n  if (filaActual.length === 5) { botones.push(filaActual); filaActual = []; }\n}\nif (filaActual.length) botones.push(filaActual);\nbotones.push([ { text: '✏️ Otra cantidad', callback_data: `cant_${producto.id_producto}_custom` } ]);\n\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    texto: `¿Cuántas unidades de *${producto.nombre}* deseas agregar?\\n\\n📦 Disponibles: ${disponible}`,\n    botones\n  }\n}];\n"
       },
-      "id": "7d8ad509-9f0d-40c6-8e0b-9e9e4c8fd87c",
+      "id": "12eece5d-4b22-4811-8d73-b82391b2cccd",
       "name": "Construir Selector de Cantidad1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-160, 2208]
+      "position": [
+        240,
+        1664
+      ]
     },
     {
       "parameters": {
@@ -1928,25 +2013,29 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { chat_id: $json.chat_id, text: $json.texto, parse_mode: 'Markdown', reply_markup: { inline_keyboard: $json.botones } } }}",
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "14bf3513-b0a7-4db0-b710-dcf2058cec06",
+      "id": "bc9f6719-3f68-409f-b7a4-fcf3ef21cec4",
       "name": "Enviar Selector de Cantidad1",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [96, 2336]
+      "position": [
+        496,
+        1792
+      ]
     },
     {
       "parameters": {
-        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // cant_\u003Cid_producto\u003E_\u003Cn|custom\u003E\nconst sinPrefijo = cd.replace('cant_', '');\nconst ultimoGuion = sinPrefijo.lastIndexOf('_');\nconst idProducto = sinPrefijo.substring(0, ultimoGuion);\nconst sufijo = sinPrefijo.substring(ultimoGuion + 1);\n\nconst esPersonalizada = sufijo === 'custom';\nconst cantidad = esPersonalizada ? null : parseInt(sufijo, 10);\n\nreturn [{ json: { id_producto: idProducto, es_personalizada: esPersonalizada, cantidad } }];\n"
+        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // cant_<id_producto>_<n|custom>\nconst sinPrefijo = cd.replace('cant_', '');\nconst ultimoGuion = sinPrefijo.lastIndexOf('_');\nconst idProducto = sinPrefijo.substring(0, ultimoGuion);\nconst sufijo = sinPrefijo.substring(ultimoGuion + 1);\n\nconst esPersonalizada = sufijo === 'custom';\nconst cantidad = esPersonalizada ? null : parseInt(sufijo, 10);\n\nreturn [{ json: { id_producto: idProducto, es_personalizada: esPersonalizada, cantidad } }];\n"
       },
-      "id": "c9166571-792c-4ad8-83e1-d8464fe6aebf",
+      "id": "d1ec4ffb-0d58-4b66-bd17-c1f20fef9c64",
       "name": "Parsear Selección de Cantidad1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-608, 2288]
+      "position": [
+        -208,
+        1744
+      ]
     },
     {
       "parameters": {
@@ -1971,15 +2060,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "466b3d73-68bd-4926-8f99-5cdd2bf16fc0",
+      "id": "ed758679-a1cc-41db-b42e-1f72cf9ed393",
       "name": "Es Cantidad Personalizada?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [-384, 2352]
+      "position": [
+        16,
+        1808
+      ]
     },
     {
       "parameters": {
@@ -2047,15 +2137,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "105a3985-7445-40da-a0a3-a4128622ac60",
+      "id": "9389fb2c-0b14-432d-9f11-97355e0bee2f",
       "name": "Guardar Estado Espera Cantidad1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-128, 2464],
+      "position": [
+        272,
+        1920
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -2088,11 +2179,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "ffa41fd9-21df-41ab-8594-2e5174d34a66",
+      "id": "06c47d9b-8d02-4c80-aa59-411983aca5b8",
       "name": "Solicitar Cantidad por Texto1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [160, 2560],
+      "position": [
+        560,
+        2016
+      ],
       "webhookId": "70d7f6ab-9e94-4a3c-9c4d-b8fb6f7fce1a",
       "credentials": {
         "telegramApi": {
@@ -2123,15 +2217,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "4785d861-47b7-4356-bf9c-1b26221d62b1",
+      "id": "a6c904c8-85a2-4281-a524-48190167bd9b",
       "name": "Consultar Stock para Agregar Rápido1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-128, 2720],
+      "position": [
+        272,
+        2176
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -2142,13 +2237,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p =\u003E String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst telegramId = $('Normalizar Entrada1').item.json.telegram_id;\nconst cantidadSolicitada = $('Parsear Selección de Cantidad1').item.json.cantidad;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\n// Nunca permitir cantidades negativas, en cero, ni exceder el stock disponible\nif (!Number.isInteger(cantidadSolicitada) || cantidadSolicitada \u003C= 0) {\n  return [{ json: { es_valido: false, mensaje_error: '⚠️ La cantidad debe ser un número entero mayor a 0.' } }];\n}\nif (cantidadSolicitada \u003E disponible) {\n  return [{ json: { es_valido: false, mensaje_error: `⚠️ Solo quedan *${disponible}* unidades disponibles de *${producto.nombre}*. Por favor elige una cantidad menor o igual.` } }];\n}\n\nconst existente = carrito.find(p =\u003E String(p.id_producto) === String(producto.id_producto));\nif (existente) {\n  existente.cantidad += cantidadSolicitada;\n} else {\n  carrito.push({ id_producto: producto.id_producto, cantidad: cantidadSolicitada });\n}\n\nreturn [{ json: {\n  es_valido: true,\n  telegram_id: telegramId,\n  carrito_temporal: JSON.stringify(carrito)\n} }];\n"
+        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p => String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst telegramId = $('Normalizar Entrada1').item.json.telegram_id;\nconst cantidadSolicitada = $('Parsear Selección de Cantidad1').item.json.cantidad;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\n// Nunca permitir cantidades negativas, en cero, ni exceder el stock disponible\nif (!Number.isInteger(cantidadSolicitada) || cantidadSolicitada <= 0) {\n  return [{ json: { es_valido: false, mensaje_error: '⚠️ La cantidad debe ser un número entero mayor a 0.' } }];\n}\nif (cantidadSolicitada > disponible) {\n  return [{ json: { es_valido: false, mensaje_error: `⚠️ Solo quedan *${disponible}* unidades disponibles de *${producto.nombre}*. Por favor elige una cantidad menor o igual.` } }];\n}\n\nconst existente = carrito.find(p => String(p.id_producto) === String(producto.id_producto));\nif (existente) {\n  existente.cantidad += cantidadSolicitada;\n} else {\n  carrito.push({ id_producto: producto.id_producto, cantidad: cantidadSolicitada });\n}\n\nreturn [{ json: {\n  es_valido: true,\n  telegram_id: telegramId,\n  carrito_temporal: JSON.stringify(carrito)\n} }];\n"
       },
-      "id": "b814a735-4e77-4c04-bde4-221d72227dea",
+      "id": "987c4a68-559a-4f65-9d57-93f282a54ef3",
       "name": "Validar y Agregar Cantidad Rápida1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [96, 2832]
+      "position": [
+        496,
+        2288
+      ]
     },
     {
       "parameters": {
@@ -2173,25 +2271,29 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "cf8c565e-65ab-4700-aeb4-4126f0fc2fb1",
+      "id": "4bb4c036-190f-4206-8a3c-783d3de238e2",
       "name": "Cantidad Rápida Válida?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [384, 2704]
+      "position": [
+        784,
+        2160
+      ]
     },
     {
       "parameters": {
         "jsCode": "\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst pantalla = sesion.pantalla_actual || '';\nconst idProducto = pantalla.split(':')[1];\nconst textoUsuario = ($('Normalizar Entrada1').item.json.text || '').trim();\n\n// Solo se acepta un número entero positivo (sin signos, sin decimales, sin ceros a la izquierda)\nconst formatoValido = /^[1-9]\\d*$/.test(textoUsuario);\nconst cantidad = formatoValido ? parseInt(textoUsuario, 10) : null;\n\nreturn [{ json: {\n  id_producto: idProducto,\n  formato_valido: formatoValido,\n  cantidad,\n  mensaje_error: '⚠️ Por favor ingresa solo un *número entero mayor a 0* (sin signos ni decimales). Intenta de nuevo:'\n} }];\n"
       },
-      "id": "d298a8ce-2819-45ff-ae1d-83fec6e8e988",
+      "id": "984eb3bd-c02e-4652-83eb-5fb71c32a095",
       "name": "Procesar Cantidad Personalizada1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-416, 2752]
+      "position": [
+        -16,
+        2208
+      ]
     },
     {
       "parameters": {
@@ -2216,15 +2318,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "d0d0cc81-6e49-4089-b0c0-0a6cdebbe3c4",
+      "id": "0fab1a19-60c3-4531-817e-55c5ced22e6a",
       "name": "Formato de Cantidad Válido?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [-160, 3008]
+      "position": [
+        240,
+        2464
+      ]
     },
     {
       "parameters": {
@@ -2234,11 +2337,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "0a04147f-10b6-4ed0-98ee-f5c91b5127e5",
+      "id": "90084774-f35d-4e7f-b4f3-5d9587f7a889",
       "name": "Notificar Formato Inválido1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [768, 3088],
+      "position": [
+        1168,
+        2544
+      ],
       "webhookId": "869b3963-ddc5-4e36-9d6a-fe73e2dda790",
       "credentials": {
         "telegramApi": {
@@ -2269,15 +2375,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "4f4af918-af57-4b78-b0f2-0e5e3fec4ee9",
+      "id": "36dfd390-9720-48f5-84ef-b44bf486ecac",
       "name": "Consultar Stock para Validar Texto1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [96, 3072],
+      "position": [
+        496,
+        2528
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -2288,13 +2395,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p =\u003E String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst telegramId = $('Normalizar Entrada1').item.json.telegram_id;\nconst cantidadSolicitada = $('Procesar Cantidad Personalizada1').item.json.cantidad;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\n// Nunca permitir cantidades negativas, en cero, ni exceder el stock disponible\nif (!Number.isInteger(cantidadSolicitada) || cantidadSolicitada \u003C= 0) {\n  return [{ json: { es_valido: false, mensaje_error: '⚠️ La cantidad debe ser un número entero mayor a 0.' } }];\n}\nif (cantidadSolicitada \u003E disponible) {\n  return [{ json: { es_valido: false, mensaje_error: `⚠️ Solo quedan *${disponible}* unidades disponibles de *${producto.nombre}*. Por favor elige una cantidad menor o igual.` } }];\n}\n\nconst existente = carrito.find(p =\u003E String(p.id_producto) === String(producto.id_producto));\nif (existente) {\n  existente.cantidad += cantidadSolicitada;\n} else {\n  carrito.push({ id_producto: producto.id_producto, cantidad: cantidadSolicitada });\n}\n\nreturn [{ json: {\n  es_valido: true,\n  telegram_id: telegramId,\n  carrito_temporal: JSON.stringify(carrito)\n} }];\n"
+        "jsCode": "\nfunction cantidadEnCarrito(carrito, idProducto) {\n  const item = carrito.find(p => String(p.id_producto) === String(idProducto));\n  return item ? item.cantidad : 0;\n}\n\nconst producto = $input.first().json;\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst telegramId = $('Normalizar Entrada1').item.json.telegram_id;\nconst cantidadSolicitada = $('Procesar Cantidad Personalizada1').item.json.cantidad;\n\nlet carrito = [];\ntry { carrito = sesion.carrito_temporal ? JSON.parse(sesion.carrito_temporal) : []; } catch (e) { carrito = []; }\n\nconst stockTotal = Number(producto.stock) || 0;\nconst yaEnCarrito = cantidadEnCarrito(carrito, producto.id_producto);\nconst disponible = Math.max(0, stockTotal - yaEnCarrito);\n\n// Nunca permitir cantidades negativas, en cero, ni exceder el stock disponible\nif (!Number.isInteger(cantidadSolicitada) || cantidadSolicitada <= 0) {\n  return [{ json: { es_valido: false, mensaje_error: '⚠️ La cantidad debe ser un número entero mayor a 0.' } }];\n}\nif (cantidadSolicitada > disponible) {\n  return [{ json: { es_valido: false, mensaje_error: `⚠️ Solo quedan *${disponible}* unidades disponibles de *${producto.nombre}*. Por favor elige una cantidad menor o igual.` } }];\n}\n\nconst existente = carrito.find(p => String(p.id_producto) === String(producto.id_producto));\nif (existente) {\n  existente.cantidad += cantidadSolicitada;\n} else {\n  carrito.push({ id_producto: producto.id_producto, cantidad: cantidadSolicitada });\n}\n\nreturn [{ json: {\n  es_valido: true,\n  telegram_id: telegramId,\n  carrito_temporal: JSON.stringify(carrito)\n} }];\n"
       },
-      "id": "a1fd9c13-48ca-4ff5-abc3-4d65f5800d66",
+      "id": "af021076-55c5-44ae-b20b-f5015416b375",
       "name": "Validar Cantidad Texto y Agregar1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [352, 3024]
+      "position": [
+        752,
+        2480
+      ]
     },
     {
       "parameters": {
@@ -2319,15 +2429,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "c6f94431-715f-4b0f-8e74-152c27570acb",
+      "id": "961e2961-15e5-40ba-8d2c-8ae54df01e93",
       "name": "Cantidad Texto Válida?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [496, 2992]
+      "position": [
+        896,
+        2448
+      ]
     },
     {
       "parameters": {
@@ -2337,11 +2448,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "3526fcff-8413-4b1b-9be2-8059f45f4497",
+      "id": "030bb51c-8d0b-437d-a459-f6ec632cd7c3",
       "name": "Notificar Cantidad Excede Stock1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [736, 2816],
+      "position": [
+        1136,
+        2272
+      ],
       "webhookId": "d87a2f87-cf79-4115-8d5b-3e090c52e548",
       "credentials": {
         "telegramApi": {
@@ -2352,13 +2466,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // cancelar_\u003Cid_pedido\u003E\nconst idPedido = cd.replace('cancelar_', '');\nreturn [{ json: { id_pedido: idPedido } }];\n"
+        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // cancelar_<id_pedido>\nconst idPedido = cd.replace('cancelar_', '');\nreturn [{ json: { id_pedido: idPedido } }];\n"
       },
-      "id": "5ea54ded-d6d3-4d02-a3a5-b7b8983f246d",
+      "id": "30e0d0ad-d89f-4d2f-ac85-90e24eb1646b",
       "name": "Extraer Pedido a Cancelar1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-512, 3024]
+      "position": [
+        -112,
+        2480
+      ]
     },
     {
       "parameters": {
@@ -2382,15 +2499,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "c082539d-cb87-4494-bd85-71bb61900123",
+      "id": "9f67cb50-3b59-48e4-8b43-268529c6423e",
       "name": "Consultar Pedido para Cancelar1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [-320, 3264],
+      "position": [
+        80,
+        2720
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -2403,11 +2521,14 @@
       "parameters": {
         "jsCode": "\nconst pedido = $input.first().json;\nconst telegramId = $('Normalizar Entrada1').item.json.telegram_id;\n\n// Solo se puede cancelar si el pedido es del mismo usuario y aún no salió a entrega\nconst ESTADOS_CANCELABLES = ['Recibido', 'Preparación'];\n\nif (!pedido || !pedido.id_pedido) {\n  return [{ json: { puede_cancelar: false, motivo: '❌ No encontramos ese pedido.' } }];\n}\nif (String(pedido.id_usuario) !== String(telegramId)) {\n  return [{ json: { puede_cancelar: false, motivo: '❌ Ese pedido no pertenece a tu cuenta.' } }];\n}\nif (!ESTADOS_CANCELABLES.includes(pedido.estado)) {\n  return [{ json: {\n    puede_cancelar: false,\n    motivo: `❌ Tu pedido ya está en estado *${pedido.estado}* y ya no se puede cancelar.`\n  } }];\n}\n\nreturn [{ json: {\n  puede_cancelar: true,\n  id_pedido: pedido.id_pedido,\n  detalles_pedido: pedido.detalles_pedido,\n  id_usuario: pedido.id_usuario\n} }];\n"
       },
-      "id": "17417723-50c1-4129-9d91-d5cfbc655322",
+      "id": "9ef46c91-e9d6-4545-8bb9-a9051516e0dc",
       "name": "Validar Cancelación1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [-96, 3344]
+      "position": [
+        304,
+        2800
+      ]
     },
     {
       "parameters": {
@@ -2432,15 +2553,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "6fa339d6-a307-4269-a496-15d0d866baf5",
+      "id": "9871d15b-9ca8-4c63-9466-ae257a1adf1d",
       "name": "Se Puede Cancelar?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [160, 3328]
+      "position": [
+        560,
+        2784
+      ]
     },
     {
       "parameters": {
@@ -2450,11 +2572,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "6d9f7775-75ff-437e-b1e7-d4465dee7330",
+      "id": "d5741e72-10de-4ccc-8f90-6ff1b551bc31",
       "name": "Notificar No Se Puede Cancelar1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [512, 3504],
+      "position": [
+        912,
+        2960
+      ],
       "webhookId": "834250c8-b849-459e-9f4a-fa98b6d4aa8c",
       "credentials": {
         "telegramApi": {
@@ -2555,15 +2680,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "9d8b8961-415c-4db2-9f54-ee9e4262ea1e",
+      "id": "f3ac610a-6494-4d51-bf25-4d7aed8bb0aa",
       "name": "Actualizar Estado a Cancelado1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [416, 3248],
+      "position": [
+        816,
+        2704
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -2585,15 +2711,16 @@
           "cachedResultName": "MENU",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=64556751"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "6806685e-f9dd-4fec-81e4-284341bd73f7",
+      "id": "49d92870-33ed-424e-a637-47c93c9da53f",
       "name": "Consultar Menú para Restituir Stock1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [672, 3328],
+      "position": [
+        1072,
+        2784
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -2603,13 +2730,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst menu = $input.all().map(item =\u003E item.json);\nconst detalle = JSON.parse($('Validar Cancelación1').item.json.detalles_pedido || '[]');\n\nreturn detalle.map(item =\u003E {\n  const producto = menu.find(p =\u003E String(p.id_producto) === String(item.id_producto));\n  if (!producto) return null;\n  const nuevoStock = (Number(producto.stock) || 0) + Number(item.cantidad);\n  return { json: { id_producto: item.id_producto, stock: nuevoStock } };\n}).filter(Boolean);\n"
+        "jsCode": "\nconst menu = $input.all().map(item => item.json);\nconst detalle = JSON.parse($('Validar Cancelación1').item.json.detalles_pedido || '[]');\n\nreturn detalle.map(item => {\n  const producto = menu.find(p => String(p.id_producto) === String(item.id_producto));\n  if (!producto) return null;\n  const nuevoStock = (Number(producto.stock) || 0) + Number(item.cantidad);\n  return { json: { id_producto: item.id_producto, stock: nuevoStock } };\n}).filter(Boolean);\n"
       },
-      "id": "f1c30d65-cd45-4426-be4d-e5c770b1b054",
+      "id": "0e7c63c1-e431-45bc-a2ae-58f81a6289f9",
       "name": "Preparar Restitución de Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1008, 3216]
+      "position": [
+        1408,
+        2672
+      ]
     },
     {
       "parameters": {
@@ -2704,15 +2834,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "2b3dcd06-0c2f-4442-bb64-683a60ba2a39",
+      "id": "a0c83ce0-82f5-4a75-a465-ca409eebd3f4",
       "name": "Restituir Stock en MENU1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1200, 3184],
+      "position": [
+        1600,
+        2640
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -2728,11 +2859,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "cb139419-14c4-44fc-abfb-d9e9b7dbbb6a",
+      "id": "6c6be9b8-d03d-4b37-9307-e5cb76593fac",
       "name": "Notificar Cliente: Pedido Cancelado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1440, 3120],
+      "position": [
+        1840,
+        2576
+      ],
       "webhookId": "d9d00dc3-79ef-404a-94b5-1e4c6591a0a3",
       "credentials": {
         "telegramApi": {
@@ -2749,11 +2883,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "86c728e7-6071-487d-9134-80560f1b0285",
+      "id": "902de671-7fac-4884-914e-2e59d768c50a",
       "name": "Notificar Cocina: Pedido Cancelado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1424, 3408],
+      "position": [
+        1824,
+        2864
+      ],
       "webhookId": "b745ec1b-1a93-413a-83dd-c6a9bd3b716d",
       "credentials": {
         "telegramApi": {
@@ -2770,11 +2907,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "e5f9312b-db93-49cb-896f-20df5f87e877",
+      "id": "17f81ad5-bfe7-4477-961c-b1e642137d4b",
       "name": "Notificar Entrada No Reconocida1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1232, 2352],
+      "position": [
+        1632,
+        1808
+      ],
       "webhookId": "3de67297-7182-4d9b-ab7f-e8816b8a804a",
       "credentials": {
         "telegramApi": {
@@ -2785,13 +2925,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // \u003C-- tu telegram_id\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nreturn [{ json: { autorizado: telegramId === ADMIN_TELEGRAM_ID } }];\n"
+        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // <-- tu telegram_id\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nreturn [{ json: { autorizado: telegramId === ADMIN_TELEGRAM_ID } }];\n"
       },
-      "id": "a53b4a53-e197-4141-869d-e251ca6c415a",
+      "id": "fb871135-37fb-4f43-b9ba-23db5fe71c65",
       "name": "Verificar Admin (Stock)1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1840, 2064]
+      "position": [
+        2240,
+        1520
+      ]
     },
     {
       "parameters": {
@@ -2816,15 +2959,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "71b311d3-e536-4ed5-a990-364fa319395f",
+      "id": "19da96ab-8996-446a-a576-93839afa9004",
       "name": "Es Admin? (Stock)1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [2160, 2192]
+      "position": [
+        2560,
+        1648
+      ]
     },
     {
       "parameters": {
@@ -2834,11 +2978,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "416ef4a4-37c5-4933-8690-4992d18c143c",
+      "id": "bcaf78ec-7e6e-405b-97f0-e323b307e04b",
       "name": "Notificar No Autorizado1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [2592, 2192],
+      "position": [
+        2976,
+        1840
+      ],
       "webhookId": "1ae9a837-e898-4fce-a713-f5707c73f1cd",
       "credentials": {
         "telegramApi": {
@@ -2861,15 +3008,16 @@
           "cachedResultName": "MENU",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=64556751"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "037a7394-a54a-4567-8bd3-cdc84fb22878",
+      "id": "4fd24583-3ecc-44be-a11c-911e40c737c0",
       "name": "Consultar Menú para Admin1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [2608, 1936],
+      "position": [
+        3008,
+        1568
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -2879,13 +3027,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst productos = $input.all().map(item =\u003E item.json);\nconst botones = productos.map(p =\u003E (\n  [ { text: `${p.nombre} — stock: ${p.stock}`, callback_data: `adminstock_${p.id_producto}` } ]\n));\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    texto: '📦 *Gestión de Stock*\\n\\nElige un producto para actualizar su inventario:',\n    botones\n  }\n}];\n"
+        "jsCode": "\nconst productos = $input.all().map(item => item.json);\nconst botones = productos.map(p => (\n  [ { text: `${p.nombre} — stock: ${p.stock}`, callback_data: `adminstock_${p.id_producto}` } ]\n));\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    texto: '📦 *Gestión de Stock*\\n\\nElige un producto para actualizar su inventario:',\n    botones\n  }\n}];\n"
       },
-      "id": "9533c297-72d1-4d25-b16a-cc111146bbf6",
+      "id": "683993c4-1267-4b67-aa79-b69c87dfab33",
       "name": "Construir Lista de Stock Admin1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2880, 2224]
+      "position": [
+        3280,
+        1680
+      ]
     },
     {
       "parameters": {
@@ -2894,25 +3045,29 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ { chat_id: $json.chat_id, text: $json.texto, parse_mode: 'Markdown', reply_markup: { inline_keyboard: $json.botones } } }}",
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "1baa246f-b3f7-48ff-bcdf-ead2c93eed86",
+      "id": "6dac14ad-8490-4bb9-ad17-600d48c0b09d",
       "name": "Enviar Lista de Stock Admin1",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [3248, 2208]
+      "position": [
+        3648,
+        1664
+      ]
     },
     {
       "parameters": {
-        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // adminstock_\u003Cid_producto\u003E\nconst idProducto = cd.replace('adminstock_', '');\nreturn [{ json: { id_producto: idProducto } }];\n"
+        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // adminstock_<id_producto>\nconst idProducto = cd.replace('adminstock_', '');\nreturn [{ json: { id_producto: idProducto } }];\n"
       },
-      "id": "0398acdd-455f-4d00-aa53-1545659633e2",
+      "id": "3679cebf-5d1d-43d5-b8b8-3927205e7aaf",
       "name": "Extraer Producto para Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1920, 2544]
+      "position": [
+        2320,
+        2000
+      ]
     },
     {
       "parameters": {
@@ -2936,15 +3091,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "e9b50711-d6f3-4577-aa67-1cda160d44a3",
+      "id": "ff194fec-5c2c-46c1-a89d-8d2dfb028bd8",
       "name": "Consultar Producto para Stock1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [2224, 2368],
+      "position": [
+        2624,
+        2032
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -2957,11 +3113,14 @@
       "parameters": {
         "jsCode": "\nconst producto = $input.first().json;\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    texto: `📦 *${producto.nombre}*\\nStock actual: *${producto.stock}*\\n\\n¿Qué deseas hacer?`,\n    id_producto: producto.id_producto\n  }\n}];\n"
       },
-      "id": "33a583e5-994e-4430-be99-c0dbd8b432cc",
+      "id": "081088ae-5a38-49a8-8fa8-1711ec25ff5e",
       "name": "Construir Opciones de Operación1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2480, 2592]
+      "position": [
+        2896,
+        2144
+      ]
     },
     {
       "parameters": {
@@ -2994,11 +3153,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "8f09e411-f3a5-403a-a2a1-085d72d33839",
+      "id": "59f933eb-82ac-4237-a8bc-1fd15dffbb66",
       "name": "Enviar Opciones de Operación1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [2736, 2800],
+      "position": [
+        3152,
+        2192
+      ],
       "webhookId": "5b3504f2-8d2c-44fc-987e-70ab6f906e88",
       "credentials": {
         "telegramApi": {
@@ -3009,13 +3171,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // adminop_\u003Cmodo\u003E_\u003Cid_producto\u003E\nconst sinPrefijo = cd.replace('adminop_', '');\nconst primerGuion = sinPrefijo.indexOf('_');\nconst modo = sinPrefijo.substring(0, primerGuion); // sum | set\nconst idProducto = sinPrefijo.substring(primerGuion + 1);\nreturn [{ json: { modo, id_producto: idProducto } }];\n"
+        "jsCode": "\nconst cd = $('Normalizar Entrada1').item.json.callback_data; // adminop_<modo>_<id_producto>\nconst sinPrefijo = cd.replace('adminop_', '');\nconst primerGuion = sinPrefijo.indexOf('_');\nconst modo = sinPrefijo.substring(0, primerGuion); // sum | set\nconst idProducto = sinPrefijo.substring(primerGuion + 1);\nreturn [{ json: { modo, id_producto: idProducto } }];\n"
       },
-      "id": "12a17a7c-7ea3-4af9-a57d-a3ed9bb690a4",
+      "id": "3bd0c205-76a3-4505-9c79-373f78075c1b",
       "name": "Parsear Operación de Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1952, 2976]
+      "position": [
+        2352,
+        2432
+      ]
     },
     {
       "parameters": {
@@ -3083,15 +3248,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "2b24ee82-f32d-41df-b883-9aa65359321c",
+      "id": "aea978dd-f21e-44a4-8cb6-09edfe8d5a21",
       "name": "Guardar Estado Espera Stock1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [2416, 3008],
+      "position": [
+        2816,
+        2464
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -3103,11 +3269,14 @@
       "parameters": {
         "jsCode": "\nconst modo = $('Parsear Operación de Stock1').item.json.modo;\nconst texto = modo === 'sum'\n  ? '✏️ Escribe la *cantidad a sumar* al stock actual (número entero mayor a 0).'\n  : '✏️ Escribe el *nuevo valor exacto* de stock (número entero, puede ser 0).';\nreturn [{ json: { texto } }];\n"
       },
-      "id": "ea86128e-0253-43b3-bcbb-37bd505417c2",
+      "id": "abecb237-b0e7-4992-8d39-17d225faf892",
       "name": "Preparar Mensaje Solicitud Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2784, 3120]
+      "position": [
+        3184,
+        2576
+      ]
     },
     {
       "parameters": {
@@ -3117,11 +3286,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "767196ff-5ba5-43dc-932d-0872aa490d1a",
+      "id": "9523e8c4-7c9b-4921-ba2f-04ad20c4f89a",
       "name": "Solicitar Cantidad de Stock1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [3120, 3168],
+      "position": [
+        3520,
+        2624
+      ],
       "webhookId": "4b933525-9ca4-450f-ac80-7e5631335983",
       "credentials": {
         "telegramApi": {
@@ -3132,13 +3304,16 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // segunda verificación antes de escribir en la hoja\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nif (telegramId !== ADMIN_TELEGRAM_ID) {\n  return [{ json: { autorizado: false, formato_valido: false, mensaje_error: '🚫 No tienes permiso para hacer esto.' } }];\n}\n\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst partes = (sesion.pantalla_actual || '').split(':'); // esperando_stock:\u003Cmodo\u003E:\u003Cid_producto\u003E\nconst modo = partes[1];\nconst idProducto = partes[2];\nconst textoUsuario = ($('Normalizar Entrada1').item.json.text || '').trim();\n\n// Nunca se permiten números negativos ni valores no numéricos\nconst formatoValido = /^\\d+$/.test(textoUsuario);\nconst valor = formatoValido ? parseInt(textoUsuario, 10) : null;\n\nif (!formatoValido || (modo === 'sum' && valor \u003C= 0)) {\n  return [{\n    json: {\n      autorizado: true, formato_valido: false,\n      mensaje_error: modo === 'sum'\n        ? '⚠️ Ingresa un número entero mayor a 0 para sumar al stock. Intenta de nuevo:'\n        : '⚠️ Ingresa un número entero igual o mayor a 0. Intenta de nuevo:'\n    }\n  }];\n}\n\nreturn [{ json: { autorizado: true, formato_valido: true, modo, id_producto: idProducto, valor } }];\n"
+        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // segunda verificación antes de escribir en la hoja\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nif (telegramId !== ADMIN_TELEGRAM_ID) {\n  return [{ json: { autorizado: false, formato_valido: false, mensaje_error: '🚫 No tienes permiso para hacer esto.' } }];\n}\n\nconst sesion = $('Obtener Sesión Usuario1').item.json;\nconst partes = (sesion.pantalla_actual || '').split(':'); // esperando_stock:<modo>:<id_producto>\nconst modo = partes[1];\nconst idProducto = partes[2];\nconst textoUsuario = ($('Normalizar Entrada1').item.json.text || '').trim();\n\n// Nunca se permiten números negativos ni valores no numéricos\nconst formatoValido = /^\\d+$/.test(textoUsuario);\nconst valor = formatoValido ? parseInt(textoUsuario, 10) : null;\n\nif (!formatoValido || (modo === 'sum' && valor <= 0)) {\n  return [{\n    json: {\n      autorizado: true, formato_valido: false,\n      mensaje_error: modo === 'sum'\n        ? '⚠️ Ingresa un número entero mayor a 0 para sumar al stock. Intenta de nuevo:'\n        : '⚠️ Ingresa un número entero igual o mayor a 0. Intenta de nuevo:'\n    }\n  }];\n}\n\nreturn [{ json: { autorizado: true, formato_valido: true, modo, id_producto: idProducto, valor } }];\n"
       },
-      "id": "0646037a-4e82-4d32-bb75-b31cf88202a1",
+      "id": "7c519f7a-bd2a-44f5-a478-a32096965b85",
       "name": "Procesar Actualización de Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1920, 3312]
+      "position": [
+        2320,
+        2768
+      ]
     },
     {
       "parameters": {
@@ -3163,15 +3338,16 @@
           ],
           "combinator": "and"
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "6463dd99-5a16-43e9-b523-5254bdab6e8b",
+      "id": "d1da1b70-9780-43f5-98ca-9871fd38dc16",
       "name": "Formato de Stock Válido?1",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [2272, 3440]
+      "position": [
+        2672,
+        2896
+      ]
     },
     {
       "parameters": {
@@ -3181,11 +3357,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "7ee7a3e2-3ff3-416e-a352-bef91fd32692",
+      "id": "6f2aa7c7-c7e9-47a3-b9c0-8c89c52a2d1f",
       "name": "Notificar Formato de Stock Inválido1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [2864, 3664],
+      "position": [
+        3264,
+        3120
+      ],
       "webhookId": "97b494cb-28cb-4065-8c49-c77992d48c40",
       "credentials": {
         "telegramApi": {
@@ -3216,15 +3395,16 @@
             }
           ]
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "ba325efb-0108-4880-a17a-d28e6cbf2441",
+      "id": "ec82b967-0b93-4806-bac9-4f1fdec708d9",
       "name": "Consultar Stock Actual (Admin)1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [2608, 3360],
+      "position": [
+        3008,
+        2816
+      ],
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -3237,11 +3417,14 @@
       "parameters": {
         "jsCode": "\nconst producto = $input.first().json;\nconst datos = $('Procesar Actualización de Stock1').item.json;\nconst stockActual = Number(producto.stock) || 0;\nconst nuevoStock = datos.modo === 'sum' ? stockActual + datos.valor : datos.valor;\n\nreturn [{ json: {\n  id_producto: producto.id_producto,\n  nombre: producto.nombre,\n  nuevo_stock: nuevoStock\n} }];\n"
       },
-      "id": "cf482630-f879-4c26-bf7d-66d299e7f285",
+      "id": "2f0ada23-677a-4291-8b8f-7bcc54f5499c",
       "name": "Calcular Nuevo Stock1",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2944, 3376]
+      "position": [
+        3344,
+        2832
+      ]
     },
     {
       "parameters": {
@@ -3336,15 +3519,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "abc74c2f-5043-404c-ba20-8fd9d9027f08",
+      "id": "68b309b4-1f4d-4224-bb10-e18d2c6be6ec",
       "name": "Actualizar Stock en MENU (Admin)1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [3280, 3360],
+      "position": [
+        3680,
+        2816
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -3418,15 +3602,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {
-
-        }
+        "options": {}
       },
-      "id": "400981fc-fafc-48a7-9ac0-5848ae5fb492",
+      "id": "dbd68a0a-3c13-41b7-b849-c3e41986085e",
       "name": "Limpiar Estado de Sesión (Admin)1",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [3584, 3280],
+      "position": [
+        3984,
+        2736
+      ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "IC5F8OXbbdCCwi1u",
@@ -3442,11 +3627,14 @@
           "parse_mode": "Markdown"
         }
       },
-      "id": "eab91226-80b3-4a50-be5c-9162702bf351",
+      "id": "3cbedc0f-b53a-4ccc-ad51-1023625cd884",
       "name": "Confirmar Actualización de Stock1",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [3872, 3360],
+      "position": [
+        4272,
+        2816
+      ],
       "webhookId": "a13f65ef-9822-4f5a-93de-b59a7d7b0c78",
       "credentials": {
         "telegramApi": {
@@ -3457,12 +3645,15 @@
     },
     {
       "parameters": {
-        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // \u003C-- mismo admin usado en gestión de stock\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nreturn [{ json: { autorizado: telegramId === ADMIN_TELEGRAM_ID } }];\n"
+        "jsCode": "\nconst ADMIN_TELEGRAM_ID = '6351946139'; // <-- mismo admin usado en gestión de stock\nconst telegramId = String($('Normalizar Entrada1').item.json.telegram_id);\nreturn [{ json: { autorizado: telegramId === ADMIN_TELEGRAM_ID } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1840, 2624],
-      "id": "e0e08d84-6892-4da2-838f-98928e659379",
+      "position": [
+        2240,
+        2080
+      ],
+      "id": "a1b2c3d4-1111-4a2b-9c3d-000000000001",
       "name": "Verificar Admin (Reporte)1"
     },
     {
@@ -3487,15 +3678,15 @@
             }
           ],
           "combinator": "and"
-        },
-        "options": {
-
         }
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [2160, 2624],
-      "id": "8ea03463-14bd-49c1-b02e-97c4dff8e7a8",
+      "position": [
+        2560,
+        2080
+      ],
+      "id": "c3d4e5f6-3333-4a2b-9c3d-000000000003",
       "name": "Es Admin? (Reporte)1"
     },
     {
@@ -3508,16 +3699,13 @@
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [2480, 2784],
-      "id": "838da350-60fc-4614-a4bd-4174179762f4",
+      "position": [
+        2880,
+        2240
+      ],
+      "id": "d4e5f6a7-4444-4a2b-9c3d-000000000004",
       "name": "Notificar No Autorizado (Reporte)1",
-      "webhookId": "auto-generated-placeholder-1",
-      "credentials": {
-        "telegramApi": {
-          "id": "48e59J9EPMtB4Tka",
-          "name": "Telegram account"
-        }
-      }
+      "webhookId": "auto-generated-placeholder-1"
     },
     {
       "parameters": {
@@ -3533,30 +3721,28 @@
           "cachedResultName": "PEDIDOS",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=332474227"
         },
-        "options": {
-
-        }
+        "options": {}
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [2464, 2384],
-      "id": "76069f11-bd8f-435f-8bdd-88f3b305d8d0",
-      "name": "Obtener Pedidos del Día (OnDemand)1",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "IC5F8OXbbdCCwi1u",
-          "name": "Google Sheets account"
-        }
-      }
+      "position": [
+        2880,
+        1920
+      ],
+      "id": "e5f6a7b8-5555-4a2b-9c3d-000000000005",
+      "name": "Obtener Pedidos del Día (OnDemand)1"
     },
     {
       "parameters": {
-        "jsCode": "const pedidos = $input.all().map(item =\u003E item.json);\nconst hoy = new Date().toISOString().split('T')[0];\n\n// 1. Filtrar los pedidos de la hoja PEDIDOS pertenecientes al día actual\nconst pedidosHoy = pedidos.filter(p =\u003E p.fecha === hoy);\n\n// Mapa de normalización: la columna 'categoria' en MENU puede venir en\n// mayúsculas (BEBIDAS/COMIDAS/SNACKS); esto la homologa al formato de salida.\nconst NORMALIZAR = {\n  BEBIDAS: 'Bebidas',\n  COMIDAS: 'Comidas',\n  SNACKS: 'Snacks'\n};\n\n// Acumuladores de montos por categoría\nconst ventasPorCategoria = {\n  Bebidas: 0,\n  Comidas: 0,\n  Snacks: 0\n};\n\nlet totalDia = 0;\n\n// 2. Procesar y agrupar por categoría\nfor (const pedido of pedidosHoy) {\n  let detalles = [];\n  try {\n    detalles = typeof pedido.detalles_pedido === 'string'\n      ? JSON.parse(pedido.detalles_pedido)\n      : pedido.detalles_pedido;\n  } catch (e) {\n    detalles = [];\n  }\n\n  if (Array.isArray(detalles)) {\n    for (const item of detalles) {\n      // Identificar categoría (viene en item.categoria desde MENU) y normalizarla\n      const catRaw = String(item.categoria || 'Otros').trim().toUpperCase();\n      const categoria = NORMALIZAR[catRaw] || 'Otros';\n\n      // Calcular el subtotal de este item (precio * cantidad) o tomar el subtotal si ya existe\n      const montoItem = Number(item.subtotal || (item.precio * item.cantidad) || 0);\n\n      // Agrupar si pertenece a las categorías principales\n      if (ventasPorCategoria.hasOwnProperty(categoria)) {\n        ventasPorCategoria[categoria] += montoItem;\n      } else {\n        ventasPorCategoria[categoria] = (ventasPorCategoria[categoria] || 0) + montoItem;\n      }\n\n      totalDia += montoItem;\n    }\n  }\n}\n\n// Funciones auxiliares para dar formato moneda\nconst fmt = (val) =\u003E val.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });\n\nconst bebidas = fmt(ventasPorCategoria['Bebidas'] || 0);\nconst comidas = fmt(ventasPorCategoria['Comidas'] || 0);\nconst snacks = fmt(ventasPorCategoria['Snacks'] || 0);\nconst totalFormatted = fmt(totalDia);\n\n// 3. Generar el mensaje formateado para Telegram (formato exigido por el examen)\nconst mensajeTelegram = `📊 Resumen de Ventas por Categoría\n----------------------------\n🥤 Bebidas: $${bebidas}\n🍔 Comidas: $${comidas}\n🍫 Snacks: $${snacks}\n💰 TOTAL DÍA: $${totalFormatted}`;\n\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    fecha: hoy,\n    monto_bebidas: ventasPorCategoria['Bebidas'] || 0,\n    monto_comidas: ventasPorCategoria['Comidas'] || 0,\n    monto_snacks: ventasPorCategoria['Snacks'] || 0,\n    total_dia: totalDia,\n    mensaje_telegram: mensajeTelegram\n  }\n}];"
+        "jsCode": "const pedidos = $input.all().map(item => item.json);\nconst hoy = new Date().toISOString().split('T')[0];\n\n// 1. Filtrar los pedidos de la hoja PEDIDOS pertenecientes al día actual\nconst pedidosHoy = pedidos.filter(p => p.fecha === hoy);\n\n// Mapa de normalización: la columna 'categoria' en MENU puede venir en\n// mayúsculas (BEBIDAS/COMIDAS/SNACKS); esto la homologa al formato de salida.\nconst NORMALIZAR = {\n  BEBIDAS: 'Bebidas',\n  COMIDAS: 'Comidas',\n  SNACKS: 'Snacks'\n};\n\n// Acumuladores de montos por categoría\nconst ventasPorCategoria = {\n  Bebidas: 0,\n  Comidas: 0,\n  Snacks: 0\n};\n\nlet totalDia = 0;\n\n// 2. Procesar y agrupar por categoría\nfor (const pedido of pedidosHoy) {\n  let detalles = [];\n  try {\n    detalles = typeof pedido.detalles_pedido === 'string'\n      ? JSON.parse(pedido.detalles_pedido)\n      : pedido.detalles_pedido;\n  } catch (e) {\n    detalles = [];\n  }\n\n  if (Array.isArray(detalles)) {\n    for (const item of detalles) {\n      // Identificar categoría (viene en item.categoria desde MENU) y normalizarla\n      const catRaw = String(item.categoria || 'Otros').trim().toUpperCase();\n      const categoria = NORMALIZAR[catRaw] || 'Otros';\n\n      // Calcular el subtotal de este item (precio * cantidad) o tomar el subtotal si ya existe\n      const montoItem = Number(item.subtotal || (item.precio * item.cantidad) || 0);\n\n      // Agrupar si pertenece a las categorías principales\n      if (ventasPorCategoria.hasOwnProperty(categoria)) {\n        ventasPorCategoria[categoria] += montoItem;\n      } else {\n        ventasPorCategoria[categoria] = (ventasPorCategoria[categoria] || 0) + montoItem;\n      }\n\n      totalDia += montoItem;\n    }\n  }\n}\n\n// Funciones auxiliares para dar formato moneda\nconst fmt = (val) => val.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });\n\nconst bebidas = fmt(ventasPorCategoria['Bebidas'] || 0);\nconst comidas = fmt(ventasPorCategoria['Comidas'] || 0);\nconst snacks = fmt(ventasPorCategoria['Snacks'] || 0);\nconst totalFormatted = fmt(totalDia);\n\n// 3. Generar el mensaje formateado para Telegram (formato exigido por el examen)\nconst mensajeTelegram = `📊 Resumen de Ventas por Categoría\n----------------------------\n🥤 Bebidas: $${bebidas}\n🍔 Comidas: $${comidas}\n🍫 Snacks: $${snacks}\n💰 TOTAL DÍA: $${totalFormatted}`;\n\nreturn [{\n  json: {\n    chat_id: $('Normalizar Entrada1').item.json.chat_id,\n    fecha: hoy,\n    monto_bebidas: ventasPorCategoria['Bebidas'] || 0,\n    monto_comidas: ventasPorCategoria['Comidas'] || 0,\n    monto_snacks: ventasPorCategoria['Snacks'] || 0,\n    total_dia: totalDia,\n    mensaje_telegram: mensajeTelegram\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2800, 2464],
-      "id": "d3d4a4ba-d6ed-4b1c-923c-133c3910df88",
+      "position": [
+        3200,
+        1920
+      ],
+      "id": "f6a7b8c9-6666-4a2b-9c3d-000000000006",
       "name": "Calcular Métricas del Día (OnDemand)1"
     },
     {
@@ -3569,109 +3755,13 @@
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [3120, 2464],
-      "id": "d84a09ab-82a1-4e40-8afb-1636b5fa2bdc",
+      "position": [
+        3520,
+        1920
+      ],
+      "id": "a7b8c9d0-7777-4a2b-9c3d-000000000007",
       "name": "Enviar Reporte Bajo Demanda1",
-      "webhookId": "auto-generated-placeholder-2",
-      "credentials": {
-        "telegramApi": {
-          "id": "48e59J9EPMtB4Tka",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit?usp=sharing",
-          "mode": "url"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": 1478789582,
-          "mode": "list",
-          "cachedResultName": "REPORTE_VENTAS",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit#gid=1478789582"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "fecha": "={{ $json.fecha }}",
-            "monto_bebidas": "={{ $json.monto_bebidas }}",
-            "monto_comidas": "={{ $json.monto_comidas }}",
-            "monto_snacks": "={{ $json.monto_snacks }}",
-            "total_dia": "={{ $json.total_dia }}"
-          },
-          "matchingColumns": [
-            "fecha"
-          ],
-          "schema": [
-            {
-              "id": "fecha",
-              "displayName": "fecha",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "monto_bebidas",
-              "displayName": "monto_bebidas",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "monto_comidas",
-              "displayName": "monto_comidas",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "monto_snacks",
-              "displayName": "monto_snacks",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "total_dia",
-              "displayName": "total_dia",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {
-
-        }
-      },
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [-1264, 1520],
-      "name": "Registrar Reporte en Sheets (Cron)1",
-      "id": "5ca05860-87e4-4559-b374-c9b8c6529bed",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "IC5F8OXbbdCCwi1u",
-          "name": "Google Sheets account"
-        }
-      }
+      "webhookId": "auto-generated-placeholder-2"
     },
     {
       "parameters": {
@@ -3748,26 +3838,105 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": true
         },
-        "options": {
-
-        }
+        "options": {}
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [3104, 2656],
+      "position": [
+        -928,
+        1360
+      ],
+      "name": "Registrar Reporte en Sheets (Cron)1",
+      "id": "registrar-reporte-en-sheets-cron1-uuid-0001"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1SkiPAJ3oyDCvmQRUnaDFP2VLA07TRKbsObKEsZRHWAs/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPORTES_VENTAS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "monto_bebidas": "={{ $json.monto_bebidas }}",
+            "monto_comidas": "={{ $json.monto_comidas }}",
+            "monto_snacks": "={{ $json.monto_snacks }}",
+            "total_dia": "={{ $json.total_dia }}"
+          },
+          "matchingColumns": [
+            "fecha"
+          ],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_bebidas",
+              "displayName": "monto_bebidas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_comidas",
+              "displayName": "monto_comidas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_snacks",
+              "displayName": "monto_snacks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_dia",
+              "displayName": "total_dia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3200,
+        2160
+      ],
       "name": "Registrar Reporte en Sheets (OnDemand)1",
-      "id": "502ecb55-9ff0-4983-908e-8c516e480eed",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "IC5F8OXbbdCCwi1u",
-          "name": "Google Sheets account"
-        }
-      }
+      "id": "registrar-reporte-en-sheets-ondemand1-uuid-0001"
     }
   ],
-  "pinData": {
-
-  },
+  "pinData": {},
   "connections": {
     "Telegram Trigger1": {
       "main": [
@@ -4736,12 +4905,12 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "21290dcd-509e-473b-b68b-15caa8fa1888",
+  "versionId": "6bd42dbc-b18b-41cf-bdff-f8af7d6dd521",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "236dbcddaddcdfd57c25fcdf490af4c1e21c6a7d48b07ce5924989f23a5ea682"
