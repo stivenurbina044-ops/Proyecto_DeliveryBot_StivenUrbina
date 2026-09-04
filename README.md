@@ -113,7 +113,7 @@ Se agregó el comando de texto oculto `/reportecategorias` (no aparece en ningú
 🍫 Snacks: $[Monto]
 💰 TOTAL DÍA: $[Suma_Total]
 ```
-
+![alt text](image.png)
 ### Nodos nuevos agregados
 | Nodo | Tipo | Función |
 |---|---|---|
@@ -128,7 +128,7 @@ Se agregó el comando de texto oculto `/reportecategorias` (no aparece en ningú
 1. Como admin, escribe `/reportecategorias` en el chat del bot → debe llegar el resumen formateado.
 2. Como usuario no-admin, escribe `/reportecategorias` → debe llegar el mensaje de "no tienes permiso".
 3. Espera al cron de las 10:00 p.m. El admin fijo debe recibir el mismo formato de reporte automáticamente.
-
+![alt text](image.png)
 
 ![alt text](image-1.png)
 
